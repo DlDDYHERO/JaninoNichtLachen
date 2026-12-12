@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicht-Lachen-Challenge</title>
+<style>
+  body{background:#18181b;color:#fff;font-family:sans-serif;text-align:center;padding:20px}
+  iframe{width:90%;max-width:800px;aspect-ratio:16/9;border:0;border-radius:12px}
+  button{font-size:1.2rem;padding:12px 24px;margin:8px;border:0;border-radius:8px;cursor:pointer}
+  #next{background:#9146ff;color:#fff}
+  #laugh{background:#e53935;color:#fff}
+  #reset{background:#444;color:#fff}
+  #count{font-size:3rem;margin:10px}
+</style>
+</head>
+<body>
+<h1>😐 Nicht-Lachen-Challenge</h1>
+<iframe id="player" allowfullscreen allow="autoplay"></iframe>
+<div>
+  <button id="next">Nächstes Video</button>
+  <button id="laugh">Gelacht! 😂</button>
+  <button id="reset">Reset</button>
+</div>
+<div>Gelacht: <span id="count">0</span></div>
+<script>
+  // Hier YouTube-Video-IDs eintragen (der Teil nach v= in der URL)
+  const videos = ["dQw4w9WgXcQ", "VIDEO_ID_2", "VIDEO_ID_3"];
+  let count = 0;
+  const player = document.getElementById("player");
+  const countEl = document.getElementById("count");
+
+  function nextVideo(){
+    const id = videos[Math.floor(Math.random()*videos.length)];
+    player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+  }
+  document.getElementById("next").onclick = nextVideo;
+  document.getElementById("laugh").onclick = () => { count++; countEl.textContent = count; };
+  document.getElementById("reset").onclick = () => { count = 0; countEl.textContent = 0; };
+  nextVideo();
+</script>
+</body>
+</html>
